@@ -127,7 +127,7 @@ As wordlists foram mantidas enxutas e didáticas para execução rápida e audit
 
 ### Opção A — Localmente com Python 3.12 (sem Docker e sem VMs)
 ```bash
-git clone <URL_DO_REPOSITORIO>
+git clone https://github.com/carolinesstos-dev/dio-medusa-bruteforce-lab.git
 cd dio-medusa-bruteforce-lab
 python scripts/audit_tool.py --run-all
 ```
