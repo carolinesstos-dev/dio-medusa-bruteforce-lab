@@ -1,0 +1,78 @@
+========================================================================
+Scenario : FTP Credential Audit (MITIGATED)
+Attempts : 3 | Findings: 0 | Blocked: 1 | Time: 0.172s
+------------------------------------------------------------------------
+# Medusa equivalent: medusa -h 127.0.0.1 -n 64776 -U wordlists/users.txt -P wordlists/passwords.txt -M ftp -t 1
+[TRY] User: msfadmin | Pass: 123456 -> 530 Login incorrect.
+[TRY] User: msfadmin | Pass: password -> 530 Login incorrect.
+[BLOCKED] User: msfadmin -> 421 Account temporarily locked after repeated failures.
+========================================================================
+
+========================================================================
+Scenario : DVWA Web Form Audit (MITIGATED)
+Attempts : 1 | Findings: 0 | Blocked: 1 | Time: 0.078s
+------------------------------------------------------------------------
+# Medusa equivalent: medusa -h 127.0.0.1 -n 64777 -u admin -P wordlists/passwords.txt -M http -m DIR:/login.php -m FORM:"username=^USER^&password=^PASS^&Login=Login" -m DENY-SIGNAL:"Login failed"
+[BLOCKED] HTTP 403 for User: admin -> CSRF token validation failed
+========================================================================
+
+========================================================================
+Scenario : SMB Enumeration & Password Spraying (MITIGATED)
+Attempts : 40 | Findings: 3 | Blocked: 16 | Time: 1.531s
+------------------------------------------------------------------------
+# Medusa equivalent: medusa -h 127.0.0.1 -n 64778 -U wordlists/users.txt -p <PASS> -M smbnt
+[ENUM-BLOCKED] Enumeration disabled for probe: root
+[ENUM-BLOCKED] Enumeration disabled for probe: admin
+[ENUM-BLOCKED] Enumeration disabled for probe: msfadmin
+[ENUM-BLOCKED] Enumeration disabled for probe: user
+[ENUM-BLOCKED] Enumeration disabled for probe: service
+[ENUM-BLOCKED] Enumeration disabled for probe: postgres
+[ENUM-BLOCKED] Enumeration disabled for probe: backup
+[ENUM-BLOCKED] Enumeration disabled for probe: caroline
+[ENUM-BLOCKED] Enumeration disabled for probe: support
+[ENUM-BLOCKED] Enumeration disabled for probe: guest
+[SPRAY-ROUND] Testing single password across 10 users: Welcome2026!
+[TRY] User: root | Pass: Welcome2026! -> AUTH_FAIL
+[TRY] User: admin | Pass: Welcome2026! -> AUTH_FAIL
+[TRY] User: msfadmin | Pass: Welcome2026! -> AUTH_FAIL
+[TRY] User: user | Pass: Welcome2026! -> AUTH_FAIL
+[TRY] User: service | Pass: Welcome2026! -> AUTH_FAIL
+[TRY] User: postgres | Pass: Welcome2026! -> AUTH_FAIL
+[TRY] User: backup | Pass: Welcome2026! -> AUTH_FAIL
+[SUCCESS] ACCOUNT FOUND: [smb] User: caroline Password: Welcome2026!
+[SUCCESS] ACCOUNT FOUND: [smb] User: support Password: Welcome2026!
+[TRY] User: guest | Pass: Welcome2026! -> AUTH_FAIL
+[SPRAY-ROUND] Testing single password across 10 users: Winter2026!
+[TRY] User: root | Pass: Winter2026! -> AUTH_FAIL
+[TRY] User: admin | Pass: Winter2026! -> AUTH_FAIL
+[TRY] User: msfadmin | Pass: Winter2026! -> AUTH_FAIL
+[TRY] User: user | Pass: Winter2026! -> AUTH_FAIL
+[TRY] User: service | Pass: Winter2026! -> AUTH_FAIL
+[TRY] User: postgres | Pass: Winter2026! -> AUTH_FAIL
+[SUCCESS] ACCOUNT FOUND: [smb] User: backup Password: Winter2026!
+[TRY] User: caroline | Pass: Winter2026! -> AUTH_FAIL
+[TRY] User: support | Pass: Winter2026! -> AUTH_FAIL
+[TRY] User: guest | Pass: Winter2026! -> AUTH_FAIL
+[SPRAY-ROUND] Testing single password across 10 users: Empresa@123
+[BLOCKED] Account locked for root
+[BLOCKED] Account locked for admin
+[BLOCKED] Account locked for msfadmin
+[BLOCKED] Account locked for user
+[BLOCKED] Account locked for service
+[BLOCKED] Account locked for postgres
+[TRY] User: backup | Pass: Empresa@123 -> AUTH_FAIL
+[TRY] User: caroline | Pass: Empresa@123 -> AUTH_FAIL
+[TRY] User: support | Pass: Empresa@123 -> AUTH_FAIL
+[BLOCKED] Account locked for guest
+[SPRAY-ROUND] Testing single password across 10 users: Mudar@123
+[BLOCKED] Account locked for root
+[BLOCKED] Account locked for admin
+[BLOCKED] Account locked for msfadmin
+[BLOCKED] Account locked for user
+[BLOCKED] Account locked for service
+[BLOCKED] Account locked for postgres
+[TRY] User: backup | Pass: Mudar@123 -> AUTH_FAIL
+[BLOCKED] Account locked for caroline
+[BLOCKED] Account locked for support
+[BLOCKED] Account locked for guest
+========================================================================

