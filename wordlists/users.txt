@@ -1,0 +1,10 @@
+root
+admin
+msfadmin
+user
+service
+postgres
+backup
+caroline
+support
+guest
