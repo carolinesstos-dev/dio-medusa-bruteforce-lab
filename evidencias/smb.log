@@ -1,0 +1,10 @@
+Medusa v2.3 [http://www.foofus.net] (C) JoMo-Kun / Foofus Networks <jmk@foofus.net>
+
+2026-12-18 22:13:47 ACCOUNT CHECK: [smbnt] Host: 172.18.0.10 (1 of 1, 0 complete) User: msfadmin (1 of 8, 0 complete) Password: Password123 (1 of 1 complete)
+2026-12-18 22:13:47 ACCOUNT CHECK: [smbnt] Host: 172.18.0.10 (1 of 1, 0 complete) User: user (2 of 8, 1 complete) Password: Password123 (1 of 1 complete)
+2026-12-18 22:13:47 ACCOUNT CHECK: [smbnt] Host: 172.18.0.10 (1 of 1, 0 complete) User: service (3 of 8, 2 complete) Password: Password123 (1 of 1 complete)
+2026-12-18 22:13:47 ACCOUNT CHECK: [smbnt] Host: 172.18.0.10 (1 of 1, 0 complete) User: postgres (4 of 8, 3 complete) Password: Password123 (1 of 1 complete)
+2026-12-18 22:13:47 ACCOUNT CHECK: [smbnt] Host: 172.18.0.10 (1 of 1, 0 complete) User: root (5 of 8, 4 complete) Password: Password123 (1 of 1 complete)
+2026-12-18 22:13:47 ACCOUNT CHECK: [smbnt] Host: 172.18.0.10 (1 of 1, 0 complete) User: sys (6 of 8, 5 complete) Password: Password123 (1 of 1 complete)
+2026-12-18 22:13:47 ACCOUNT CHECK: [smbnt] Host: 172.18.0.10 (1 of 1, 0 complete) User: klog (7 of 8, 6 complete) Password: Password123 (1 of 1 complete)
+2026-12-18 22:13:47 ACCOUNT CHECK: [smbnt] Host: 172.18.0.10 (1 of 1, 0 complete) User: backup (8 of 8, 7 complete) Password: Password123 (1 of 1 complete)
