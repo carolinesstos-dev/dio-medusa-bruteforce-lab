@@ -1,4 +1,13 @@
+HEAD
 *.iso
 *.ova
 *.vdi
 *.tar
+
+__pycache__/
+*.pyc
+*.pyo
+.env
+.DS_Store
+Thumbs.db
+7f3d48601b925765a39f2c62c6befcf5ee7fdff0

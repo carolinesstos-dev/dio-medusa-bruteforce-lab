@@ -1,0 +1,46 @@
+services:
+  kali-attacker:
+    image: kalilinux/kali-rolling
+    container_name: lab-kali-attacker
+    tty: true
+    stdin_open: true
+    networks:
+      lab-internal:
+        ipv4_address: 172.28.0.10
+    volumes:
+      - ../wordlists:/opt/lab/wordlists:ro
+      - ./run-medusa-lab.sh:/opt/lab/run-medusa-lab.sh:ro
+    command: /bin/bash
+
+  dvwa-target:
+    image: vulnerables/web-dvwa
+    container_name: lab-dvwa-target
+    networks:
+      lab-internal:
+        ipv4_address: 172.28.0.20
+
+  ftp-target:
+    image: garethflowers/ftp-server
+    container_name: lab-ftp-target
+    environment:
+      - FTP_USER=msfadmin
+      - FTP_PASS=msfadmin
+    networks:
+      lab-internal:
+        ipv4_address: 172.28.0.21
+
+  smb-target:
+    image: dperson/samba
+    container_name: lab-smb-target
+    command: '-u "caroline;Welcome2026!" -u "support;Welcome2026!" -s "public;/mount;yes;no;yes;all"'
+    networks:
+      lab-internal:
+        ipv4_address: 172.28.0.22
+
+networks:
+  lab-internal:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24

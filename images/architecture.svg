@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420">
+  <rect width="900" height="420" fill="#0f172a" rx="12"/>
+  <text x="450" y="38" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle">
+    Arquitetura do Laboratorio Isolado - Auditoria de Autenticacao (FTP, DVWA Web e SMB)
+  </text>
+
+  <!-- Attacker / Auditor Box -->
+  <rect x="40" y="90" width="250" height="260" fill="#1e293b" stroke="#38bdf8" stroke-width="2" rx="10"/>
+  <text x="165" y="122" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">
+    Auditor / Atacante
+  </text>
+  <text x="165" y="148" fill="#cbd5e1" font-family="Consolas, monospace" font-size="13" text-anchor="middle">
+    Kali Linux + Medusa
+  </text>
+  <text x="165" y="168" fill="#94a3b8" font-family="Consolas, monospace" font-size="12" text-anchor="middle">
+    (ou Python audit_tool.py)
+  </text>
+  <rect x="65" y="190" width="200" height="135" fill="#0f172a" stroke="#334155" rx="6"/>
+  <text x="165" y="215" fill="#e2e8f0" font-family="Consolas, monospace" font-size="12" text-anchor="middle">wordlists/users.txt</text>
+  <text x="165" y="240" fill="#e2e8f0" font-family="Consolas, monospace" font-size="12" text-anchor="middle">wordlists/passwords.txt</text>
+  <text x="165" y="265" fill="#e2e8f0" font-family="Consolas, monospace" font-size="12" text-anchor="middle">wordlists/spray_passwords.txt</text>
+  <text x="165" y="298" fill="#4ade80" font-family="Consolas, monospace" font-size="12" text-anchor="middle">127.0.0.1 / 172.28.0.10</text>
+
+  <!-- Arrows -->
+  <line x1="290" y1="145" x2="395" y2="115" stroke="#f59e0b" stroke-width="2.5"/>
+  <polygon points="395,115 384,111 387,122" fill="#f59e0b"/>
+  <line x1="290" y1="220" x2="395" y2="220" stroke="#f59e0b" stroke-width="2.5"/>
+  <polygon points="395,220 385,215 385,225" fill="#f59e0b"/>
+  <line x1="290" y1="295" x2="395" y2="325" stroke="#f59e0b" stroke-width="2.5"/>
+  <polygon points="395,325 387,318 384,329" fill="#f59e0b"/>
+
+  <!-- Network badge -->
+  <rect x="305" y="175" width="78" height="26" fill="#0f172a" stroke="#f59e0b" rx="5"/>
+  <text x="344" y="192" fill="#fbbf24" font-family="Consolas, monospace" font-size="11" text-anchor="middle">Rede Local</text>
+
+  <!-- Target 1: FTP -->
+  <rect x="400" y="75" width="460" height="82" fill="#1e293b" stroke="#f43f5e" stroke-width="2" rx="10"/>
+  <text x="420" y="103" fill="#fb7185" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="bold">
+    1. Servico FTP (vsFTPd / Porta 21 ou 2121)
+  </text>
+  <text x="420" y="126" fill="#cbd5e1" font-family="Consolas, monospace" font-size="12">
+    Ataque: Forca bruta USER/PASS | Mitigacao: Lockout + Rate Limit + SFTP
+  </text>
+  <text x="420" y="144" fill="#94a3b8" font-family="Consolas, monospace" font-size="11">
+    Vulneravel: 3 credenciais descobertas | Mitigado: bloqueio apos 3 falhas
+  </text>
+
+  <!-- Target 2: DVWA -->
+  <rect x="400" y="178" width="460" height="82" fill="#1e293b" stroke="#a855f7" stroke-width="2" rx="10"/>
+  <text x="420" y="206" fill="#c084fc" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="bold">
+    2. Formulario Web DVWA (HTTP /login.php - Porta 80 ou 8080)
+  </text>
+  <text x="420" y="229" fill="#cbd5e1" font-family="Consolas, monospace" font-size="12">
+    Ataque: Automacao POST + HTTP 302 | Mitigacao: Token CSRF + Lockout (429)
+  </text>
+  <text x="420" y="247" fill="#94a3b8" font-family="Consolas, monospace" font-size="11">
+    Vulneravel: admin:password encontrado | Mitigado: HTTP 403/429 na 1a tentativa
+  </text>
+
+  <!-- Target 3: SMB -->
+  <rect x="400" y="281" width="460" height="82" fill="#1e293b" stroke="#22c55e" stroke-width="2" rx="10"/>
+  <text x="420" y="309" fill="#4ade80" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="bold">
+    3. Servico SMB / Auth (Enumeracao + Spraying - Porta 445 ou 4455)
+  </text>
+  <text x="420" y="332" fill="#cbd5e1" font-family="Consolas, monospace" font-size="12">
+    Ataque: ENUM + Password Spraying | Mitigacao: Sem enum + Senhas fortes + MFA
+  </text>
+  <text x="420" y="350" fill="#94a3b8" font-family="Consolas, monospace" font-size="11">
+    Insight: Spraying dribla lockout simples usando 1 senha comum por rodada!
+  </text>
+
+  <text x="450" y="398" fill="#64748b" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle">
+    Projeto Educacional DIO - Ambiente 100% isolado para fins de estudo e defesa cibernetica
+  </text>
+</svg>
